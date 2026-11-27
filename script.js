@@ -1,7 +1,6 @@
 // === МАССИВ ПРАВИЛЬНЫХ ИМЁН ===
 const validNames = [
-    'даня', 'данил', 'даниил', 'данюша', 'данечка', 
-    'данька'
+    'даня', 'данил', 'даниил', 'данюша', 'данечка', 'даню', 'данила', 'даниила', 'данюшу', 'данечку'
 ];
 
 // Счётчик попыток для подсказок
@@ -106,17 +105,7 @@ function checkDate() {
     if (day === correctDay && month === correctMonth && year === correctYear) {
         // ✅ ПРАВИЛЬНО! Переходим на главный экран
         document.getElementById('screen1').classList.remove('active');
-        document.getElementById('screen2').classList.add('active');
-        
-        // Запускаем конфетти
-        launchConfetti();
-        
-        // Запускаем таймер
-        startCountdown();
-        
-        // Активируем убегающую кнопку "Нет"
-        initRunawayButton();
-        
+        document.getElementById('screenEnvelope').classList.add('active');
         dateError.textContent = '';
         dateHint.textContent = '';
     } else {
@@ -186,26 +175,28 @@ function initRunawayButton() {
     const noBtn = document.getElementById('noBtn');
     const buttonsContainer = document.querySelector('.buttons');
     
-    noBtn.addEventListener('mouseover', () => {
-        // Получаем размеры контейнера
+    // Функция перемещения кнопки (чтобы не дублировать код)
+    function moveButton() {
         const containerRect = buttonsContainer.getBoundingClientRect();
-        
-        // Случайные координаты в пределах контейнера
         const maxX = containerRect.width - noBtn.offsetWidth;
-        const maxY = 100; // небольшая высота "прыжка"
+        const maxY = 100; 
         
         const randomX = Math.random() * maxX - maxX / 2;
         const randomY = Math.random() * maxY - maxY / 2;
         
         noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    }
+
+    // На ПК убегаем при клике (вместо наведения)
+    noBtn.addEventListener('click', (e) => {
+        e.preventDefault(); // Предотвращаем стандартное поведение кнопки
+        moveButton();
     });
     
     // На телефоне — по нажатию тоже убегает
     noBtn.addEventListener('touchstart', (e) => {
         e.preventDefault();
-        const randomX = Math.random() * 200 - 100;
-        const randomY = Math.random() * 100 - 50;
-        noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        moveButton();
     });
 }
 
@@ -475,4 +466,98 @@ function launchHearts() {
             requestAnimationFrame(frame);
         }
     })();
+}
+
+// === СНЕЖИНКИ НА ФОНЕ ===
+function createSnowflake() {
+    const snowflake = document.createElement('div');
+    snowflake.className = 'snowflake';
+    
+    // Случайный символ снежинки
+    const symbols = ['❄', '❅', '❆', '✻', '✼'];
+    snowflake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    
+    // Случайная позиция по горизонтали
+    snowflake.style.left = Math.random() * 100 + 'vw';
+    
+    // Случайный размер
+    const size = Math.random() * 20 + 10;
+    snowflake.style.fontSize = size + 'px';
+    
+    // Случайная скорость падения (от 3 до 7 секунд)
+    const duration = Math.random() * 4 + 3;
+    snowflake.style.animationDuration = duration + 's';
+    
+    // Случайная прозрачность
+    snowflake.style.opacity = Math.random() * 0.6 + 0.4;
+    
+    document.body.appendChild(snowflake);
+    
+    // Удаляем снежинку после падения
+    setTimeout(() => {
+        snowflake.remove();
+    }, duration * 1000);
+}
+
+// Создаём снежинку каждые 150 мс
+setInterval(createSnowflake, 150);
+
+// === КОНВЕРТ С ПЕЧАТНОЙ МАШИНКОЙ ===
+let envelopeOpened = false;
+let typewriterTimeout;
+
+// Текст, который будет печататься на листе
+const letterText = "С 3-летием нас, солнышко ❤️\n\nТы прошла этот квест. А теперь — главное.";
+
+function openEnvelope() {
+    if (envelopeOpened) return;
+    envelopeOpened = true;
+    
+    const wrapper = document.getElementById('envelopeWrapper');
+    const hint = document.getElementById('envelopeHint');
+    
+    // Открываем конверт (анимация клапана и листа)
+    wrapper.classList.add('opened');
+    hint.style.display = 'none';
+    
+    // Ждём, пока лист выедет (1 секунда), потом запускаем печатную машинку
+    setTimeout(() => {
+        typeWriter(letterText, 0);
+    }, 1000);
+}
+
+function typeWriter(text, index) {
+    const textElement = document.getElementById('typewriterText');
+    const cursor = document.getElementById('cursor');
+    
+    if (index < text.length) {
+        textElement.textContent += text.charAt(index);
+        
+        // Случайная задержка между буквами (как настоящая печатная машинка)
+        const delay = text.charAt(index) === '\n' ? 300 : Math.random() * 50 + 30;
+        typewriterTimeout = setTimeout(() => typeWriter(text, index + 1), delay);
+    } else {
+        // Текст напечатан — показываем кнопку продолжения через 1 секунду
+        setTimeout(() => {
+            cursor.style.display = 'none';
+            document.getElementById('envelopeContinueBtn').style.display = 'block';
+        }, 1000);
+    }
+}
+
+function goToMainScreen() {
+    // Переходим на главный экран
+    document.getElementById('screenEnvelope').classList.remove('active');
+    document.getElementById('screen2').classList.add('active');
+    
+    // Запускаем конфетти
+    launchConfetti();
+    
+    // Запускаем таймер
+    startCountdown();
+    
+    // Активируем убегающую кнопку "Нет"
+    initRunawayButton();
+    
+    window.scrollTo(0, 0);
 }

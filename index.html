@@ -70,6 +70,29 @@
     </div>
 </div>
 
+<!-- ============ ЭКРАН 1.5: КОНВЕРТ ============ -->
+<div id="screenEnvelope" class="screen">
+    <div class="envelope-container">
+        <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope()">
+            <div class="envelope">
+                <div class="envelope-back"></div>
+                <div class="envelope-letter" id="envelopeLetter">
+                    <div class="letter-content">
+                        <p id="typewriterText"></p>
+                        <span class="cursor" id="cursor">|</span>
+                    </div>
+                </div>
+                <div class="envelope-front"></div>
+                <div class="envelope-flap" id="envelopeFlap"></div>
+            </div>
+        </div>
+        <p class="envelope-hint" id="envelopeHint">Нажми на конверт 💌</p>
+        <button id="envelopeContinueBtn" class="btn-primary" style="display:none;" onclick="goToMainScreen()">
+            Открыть приглашение →
+        </button>
+    </div>
+</div>
+
     <!-- ============ ЭКРАН 2: ПРИГЛАШЕНИЕ ============ -->
     <div id="screen2" class="screen">
         <div class="main-content">
