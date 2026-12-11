@@ -144,7 +144,7 @@ document.head.appendChild(style);
 function startCountdown() {
     // ⚠️ ВАЖНО: поставь свою дату свидания!
     // Формат: год, месяц-1 (январь=0), день, час, минута
-    const eventDate = new Date(2026, 11, 19, 19, 0).getTime(); // 19 декабря 2026, 19:00
+    const eventDate = new Date(2026, 11, 14, 18, 0).getTime(); // 14 декабря 2026, 18:00
     
     function updateTimer() {
         const now = new Date().getTime();
